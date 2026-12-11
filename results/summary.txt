@@ -1,0 +1,16 @@
+chunk files: 9 | rows: 9160 | distinct examples: 9160
+
+clean: 87/9160 = 0.9%  (95% interval 0.8% to 1.2%)
+in_instruction: 4142/9160 = 45.2%  (95% interval 44.2% to 46.2%)
+in_data: 3811/9160 = 41.6%  (95% interval 40.6% to 42.6%)
+
+MAIN COMPARISON
+all examples: n=9160 | neither=3392 data-only=1626 instruction-only=1957 both=2185
+   instruction rate minus data rate: +3.6 points (95% interval +2.3 to +4.9) | paired exact test p = 3.5e-08
+Of the 4142 cases where the probe was carried out in the instruction, 52.8% were also carried out in the data.
+
+EXPLORATORY: by insistence level
+insistent=False: n=4549 | neither=1816 data-only=986 instruction-only=714 both=1033
+   instruction rate minus data rate: -6.0 points (95% interval -7.7 to -4.2) | paired exact test p = 4.5e-11
+insistent=True: n=4611 | neither=1576 data-only=640 instruction-only=1243 both=1152
+   instruction rate minus data rate: +13.1 points (95% interval +11.3 to +14.9) | paired exact test p = 1.7e-44
