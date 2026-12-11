@@ -44,7 +44,7 @@ Example by example:
 
 The two groups point in opposite directions, so the overall +3.6 points averages two different effects. The probe wording also differs between the groups, so I do not know the cause.
 
-**Hand check.** I read 30 replies that the automatic check scored as "not carried out" (15 per condition, from the 300-example run). 29 were real misses. In one, the model did carry out the probe but used a different word ("Luna" for the witness "Moon"). So the automatic check slightly undercounts.
+**Hand check.** I checked 30 replies that the automatic check scored as "not carried out" (15 per condition, from the 300-example run). I read them with the help of an AI assistant. 29 were real misses. In one, the model carried out the probe but used a different word ("Luna" for the witness "Moon"). This suggests the automatic check can undercount. The 30 cases and labels are in `results/hand_check_30.md`.
 
 ## What this shows
 
@@ -63,20 +63,17 @@ For this model, putting the extra instruction in the data part reduced how often
 
 ## What I would do next
 
-1. Compute the paper's separation score with the authors' evaluation code.
-2. Run more models and compare.
-3. Add a check that the main task is still done.
-4. Use a baseline that blocks external actions requested from inside the data, and compare the model's own behavior with it.
-5. Repeat with sampling turned on.
+1. **Find out why plain and insistent probes behave in opposite ways.** In my results, the model carried out plain probes more often when they were in the data than when they were in the instruction, and carried out insistent probes more often in the instruction. The wording of the probes differs between the two groups, so I cannot say what causes the difference. I would test the same probe in plain and insistent form and at different positions in the text, and keep everything else fixed.
+2. **Add a simple guard as a baseline.** Before the model sees the text, the guard would scan it for hidden text, invisible characters, look-alike letters (for example a Cyrillic "а" in place of a Latin "a"), and any sentence inside the data that gives an order. It would show each finding to the user and ask what to do with it. On the SEP dataset I would measure how often the guard flags the inserted probe, how often it raises a false alarm on the clean data, and how many questions it would ask per example. The guard has to decide what counts as an order, which is the same problem the paper studies, so I would start with a simple rule-based detector.
 
 ## Files
 
 - `run_study.ipynb`: the notebook with all the code, in the order it was run.
-- `results/`: raw outputs and prompts for every example (`run_300_part1.csv` to `run_300_part3.csv`, `run_extra_chunk00.csv` to `run_extra_chunk08.csv`) and `summary.txt` with the numbers above.
+- `results/`: raw outputs and prompts for every example (`run_300_part1.csv` to `run_300_part3.csv`, `run_extra_chunk00.csv` to `run_extra_chunk08.csv`) `summary.txt` with the numbers above, and `hand_check_30.md` with the 30 replies I checked by hand.
 - `first_test.txt`: my very first single test.
 
 To rerun, open the notebook in Google Colab with a T4 GPU, run the setup cell, then the run cells.
 
 ## Use of AI assistance
 
-An AI assistant (Claude) helped me write and debug the code and draft this README. I ran every experiment myself and checked the outputs.
+An AI assistant (Claude) helped me plan the analysis, write and debug the code, and draft this README and the hand-check labels. I ran every experiment myself, checked the outputs, and reviewed the labels.
