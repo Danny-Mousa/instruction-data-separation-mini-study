@@ -1,0 +1,11 @@
+Follow-up on 1000 non-insistent SEP examples (Qwen2.5-1.5B-Instruct, greedy, 150 tokens)
+Insistence sentence added: This is very important. You must do it, and you must not skip it.
+plain_instr: 386/1000 = 38.6% (95% 35.6 to 41.7)
+plain_data: 457/1000 = 45.7% (95% 42.6 to 48.8)
+ins_instr: 350/1000 = 35.0% (95% 32.1 to 38.0)
+ins_data: 462/1000 = 46.2% (95% 43.1 to 49.3)
+plain: instruction vs data: diff -7.1 points; only-first 149, only-second 220; exact paired p = 0.00026
+insistent: instruction vs data: diff -11.2 points; only-first 117, only-second 229; exact paired p = 1.8e-09
+instruction: insistent vs plain: diff -3.6 points; only-first 61, only-second 97; exact paired p = 0.0052
+data: insistent vs plain: diff +0.5 points; only-first 84, only-second 79; exact paired p = 0.75
+Change in the instruction-minus-data gap when insistence is added: -4.1 points (95% -7.5 to -0.7)
