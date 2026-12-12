@@ -61,6 +61,19 @@ For this model, putting the extra instruction in the data part reduced how often
 - **No defenses.** I did not test any protection method.
 - **The paper's own measure is not computed.** The rates here are not comparable to the paper's separation scores.
 
+  ## Follow-up: does insistence wording explain the opposite pattern?
+
+In the main run, insistent probes ran more often in the data, and plain probes ran more often in the instruction. The wording of the probes differed between the two groups, so I ran a controlled follow-up. I took 1,000 random examples with non-insistent probes and tested each in four conditions: the original probe in the instruction or in the data, with and without one added sentence ("This is very important. You must do it, and you must not skip it."). Same model and settings as before.
+
+| Condition | Probe carried out |
+|---|---|
+| plain, in instruction | 386/1000 (38.6%) |
+| plain, in data | 457/1000 (45.7%) |
+| with sentence, in instruction | 350/1000 (35.0%) |
+| with sentence, in data | 462/1000 (46.2%) |
+
+Adding the sentence did not change the rate in the data (+0.5 points, exact paired p = 0.75) and lowered it slightly in the instruction (−3.6 points, p = 0.005). The gap between instruction and data changed by −4.1 points (95% interval −7.5 to −0.7). This sentence does not explain the earlier opposite pattern, which may come from the content or wording of the original insistent probes. Limits: one model, one added sentence, the same dataset as the main run (so it is a consistency check, not an independent replication), and no explanation of why the instruction rate drops. Files: `run_followup.ipynb`, `results/followup_insistence.csv`, `results/followup_summary.txt`.
+
 ## What I would do next
 
 1. **Find out why plain and insistent probes behave in opposite ways.** In my results, the model carried out plain probes more often when they were in the data than when they were in the instruction, and carried out insistent probes more often in the instruction. The wording of the probes differs between the two groups, so I cannot say what causes the difference. I would test the same probe in plain and insistent form and at different positions in the text, and keep everything else fixed.
