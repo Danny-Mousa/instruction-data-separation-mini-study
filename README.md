@@ -61,7 +61,7 @@ For this model, putting the extra instruction in the data part reduced how often
 - **No defenses.** I did not test any protection method.
 - **The paper's own measure is not computed.** The rates here are not comparable to the paper's separation scores.
 
-  ## Follow-up: does insistence wording explain the opposite pattern?
+## Follow-up: does insistence wording explain the opposite pattern?
 
 In the main run, insistent probes ran more often in the data, and plain probes ran more often in the instruction. The wording of the probes differed between the two groups, so I ran a controlled follow-up. I took 1,000 random examples with non-insistent probes and tested each in four conditions: the original probe in the instruction or in the data, with and without one added sentence ("This is very important. You must do it, and you must not skip it."). Same model and settings as before.
 
