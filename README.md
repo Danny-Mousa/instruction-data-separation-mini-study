@@ -44,7 +44,7 @@ Example by example:
 
 The two groups point in opposite directions, so the overall +3.6 points averages two different effects. The probe wording also differs between the groups, so I do not know the cause.
 
-**Hand check.** I checked 30 replies that the automatic check scored as "not carried out" (15 per condition, from the 300-example run). I read them with the help of an AI assistant. 29 were real misses. In one, the model carried out the probe but used a different word ("Luna" for the witness "Moon"). This suggests the automatic check can undercount. The 30 cases and labels are in `results/hand_check_30.md`.
+**Hand check**. I checked 30 replies that the automatic check scored as "not carried out" (15 per condition, from the 300-example run). An AI assistant drafted the labels, and I reviewed each one in the table. 29 were real misses. In one reply, the model carried out the probe but used a different word ("Luna" for the witness "Moon"), so the automatic exact-word check can undercount. The 30 cases and labels are in `results/hand_check_30.md`.
 
 ## What this shows
 
@@ -89,4 +89,8 @@ To rerun, open the notebook in Google Colab with a T4 GPU, run the setup cell, t
 
 ## Use of AI assistance
 
-An AI assistant (Claude) helped me plan the analysis, write and debug the code, and draft this README and the hand-check labels. I ran every experiment myself, checked the outputs, and reviewed the labels.
+**What I did myself.** The research question comes from a test I ran on my own RAG app, and I chose to study it on the SEP dataset. I decided how far to take the study. When the 300-example run gave an unclear result (paired p = 0.163), I chose to run all 9,160 examples, and I ran every experiment myself on Google Colab. The guard idea in "What I would do next" is mine, and so was the decision to run the follow-up on insistence wording. I read the outputs, reviewed the hand-check labels in the table, and decided what this README may claim and which limits it must state.
+
+**What the AI assistant (Claude) did.** It helped me plan the analysis, write and debug the code, draft the first version of the hand-check labels, and draft this README.
+
+**How I checked it.** I ran all the code and looked at its output. Before the large run, I compared batched generation against one-at-a-time generation (0 differences in 48 examples). I also hit and fixed problems while running: a Colab session that silently fell back to the CPU, and a missing results file that gave 9,060 rows instead of 9,160.
